@@ -1,6 +1,13 @@
 import rotateRefreshToken from "../service/refreshTokenService.js";
 
 async function refreshTokenController(req, res) {
+  const refreshToken = req.cookies?.refreshToken;
+
+  if (!refreshToken) {
+    return res.status(401).json({
+      message: "Refresh token missing",
+    });
+  }
   try {
     const refreshToken = req.cookies.refreshToken;
     const { newRefreshToken, newAccessToken } =
